@@ -1,0 +1,55 @@
+const ICON_PATHS = {
+  search: <><circle cx="11" cy="11" r="7" /><path d="M21 21l-4.3-4.3" /></>,
+  heart: <path d="M12 21s-7.5-4.6-10-9.2C.5 8 2 4 6 4c2.2 0 3.8 1.2 6 3.5C14.2 5.2 15.8 4 18 4c4 0 5.5 4 4 7.8C19.5 16.4 12 21 12 21z" />,
+  star: <path d="M12 2l2.9 6.6 7.1.7-5.4 4.7 1.6 7-6.2-3.7L6 21l1.6-7-5.4-4.7 7.1-.7z" />,
+  menu: <><path d="M3 6h18" /><path d="M3 12h18" /><path d="M3 18h18" /></>,
+  close: <><path d="M6 6l12 12" /><path d="M18 6L6 18" /></>,
+  sun: <><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></>,
+  moon: <path d="M21 12.8A9 9 0 1111.2 3 7 7 0 0021 12.8z" />,
+  monitor: <><rect x="2" y="3" width="20" height="14" rx="2" /><path d="M8 21h8M12 17v4" /></>,
+  phone: <><rect x="7" y="2" width="10" height="20" rx="2.5" /><path d="M11 18h2" /></>,
+  pin: <><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0116 0z" /><circle cx="12" cy="10" r="3" /></>,
+  calendar: <><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M3 10h18M8 2v4M16 2v4" /></>,
+  users: <><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13A4 4 0 0116 11" /></>,
+  wifi: <><path d="M5 12.55a11 11 0 0114 0M8.5 16.1a6 6 0 017 0M2 8.82a16 16 0 0120 0" /><path d="M12 20h.01" /></>,
+  key: <><circle cx="7.5" cy="15.5" r="4.5" /><path d="M10.5 12.5L20 3M16 7l3 3M14 9l2 2" /></>,
+  shield: <><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="M9 12l2 2 4-4" /></>,
+  clock: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>,
+  sliders: <><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6" /></>,
+  grid: <><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></>,
+  map: <><path d="M9 3L3 5v16l6-2 6 2 6-2V3l-6 2-6-2z" /><path d="M9 3v16M15 5v16" /></>,
+  arrowLeft: <><path d="M19 12H5" /><path d="M12 19l-7-7 7-7" /></>,
+  chevronDown: <path d="M6 9l6 6 6-6" />,
+  chevronRight: <path d="M9 6l6 6-6 6" />,
+  check: <path d="M20 6L9 17l-5-5" />,
+  plus: <><path d="M12 5v14M5 12h14" /></>,
+  home: <><path d="M3 10.5L12 3l9 7.5" /><path d="M5 9.5V21h14V9.5" /><path d="M9.5 21v-6h5v6" /></>,
+  bed: <><path d="M2 17v-5h20v5M2 12V7M22 17v3M2 17v3" /><path d="M6 12V9h5v3" /></>,
+  bath: <><path d="M4 12V5a2 2 0 012-2 2 2 0 012 2M2 12h20v3a4 4 0 01-4 4H6a4 4 0 01-4-4v-3z" /><path d="M6 19l-1 2M18 19l1 2" /></>,
+  sparkle: <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z" />,
+  car: <><path d="M5 13l1.5-4.5A2 2 0 018.4 7h7.2a2 2 0 011.9 1.5L19 13M5 13h14v5H5zM7 18v2M17 18v2" /><circle cx="7.5" cy="15.5" r=".5" /><circle cx="16.5" cy="15.5" r=".5" /></>,
+  paw: <><circle cx="6" cy="10" r="1.6" /><circle cx="10.5" cy="7" r="1.6" /><circle cx="15" cy="7" r="1.6" /><circle cx="18.5" cy="10" r="1.6" /><path d="M8 15c1-2 3-3 4-3s3 1 4 3c1 2-.5 4-4 4s-5-2-4-4z" /></>,
+  chef: <><path d="M6 14v6h12v-6M6 14a4 4 0 01-1-8 4 4 0 017-2 4 4 0 017 2 4 4 0 01-1 8z" /></>,
+  message: <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />,
+  send: <><path d="M22 2L11 13" /><path d="M22 2l-7 20-4-9-9-4 20-7z" /></>,
+  info: <><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></>,
+  alert: <><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L14.4 3.9a2 2 0 00-3.4 0z" /><path d="M12 9v4M12 17h.01" /></>,
+  tv: <><rect x="2" y="4" width="20" height="14" rx="2" /><path d="M8 21h8" /></>,
+  snow: <><path d="M12 2v20M4.5 6l15 12M19.5 6l-15 12" /></>,
+  leaf: <><path d="M11 20A7 7 0 014 13c0-6 8-9 15-9 0 7-3 15-9 15a4 4 0 01-4-4c0-3 3-6 8-8" /></>,
+  wallet: <><path d="M20 7H5a2 2 0 01-2-2 2 2 0 012-2h13v4" /><path d="M3 5v14a2 2 0 002 2h16V7H5" /><path d="M16 14h.01" /></>,
+  camera: <><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z" /><circle cx="12" cy="13" r="4" /></>,
+  pencil: <><path d="M17 3a2.8 2.8 0 014 4L7.5 20.5 2 22l1.5-5.5z" /></>,
+  percent: <><path d="M19 5L5 19" /><circle cx="6.5" cy="6.5" r="2.5" /><circle cx="17.5" cy="17.5" r="2.5" /></>,
+  logout: <><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4" /><path d="M16 17l5-5-5-5M21 12H9" /></>,
+  image: <><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="8.5" cy="8.5" r="1.5" /><path d="M21 15l-5-5L5 21" /></>,
+  trendUp: <><path d="M23 6l-9.5 9.5-5-5L1 18" /><path d="M17 6h6v6" /></>,
+}
+
+export function Icon({ name, size = 20, stroke = 1.75, fill = 'none', color = 'currentColor', style }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill={fill === 'fill' ? color : 'none'} stroke={fill === 'fill' ? 'none' : color} strokeWidth={stroke} strokeLinecap="round" strokeLinejoin="round" style={style}>
+      {ICON_PATHS[name]}
+    </svg>
+  )
+}

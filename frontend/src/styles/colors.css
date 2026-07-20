@@ -1,0 +1,164 @@
+:root{
+/* ===== Base palette (mode-independent raw values) ===== */
+--forest-900:#182f27;
+--forest-700:#1d3a30;
+--forest-600:#24463a;
+--forest-500:#2f5847;
+--forest-400:#4a7565;
+--forest-300:#7d9c8f;
+--forest-200:#b7c9c0;
+--forest-100:#dde6e1;
+
+--ochre-700:#9c7530;
+--ochre-600:#b6873a;
+--ochre-500:#c9963e;
+--ochre-400:#d6ac66;
+--ochre-300:#e3c592;
+--ochre-200:#eeddbe;
+--ochre-100:#f7eeda;
+
+--fog-500:#e9e4d6;
+--fog-400:#eeeae0;
+--fog-300:#f4f1ea;
+--fog-200:#f8f6f1;
+--fog-100:#fdfcfa;
+
+--ink-900:#242119;
+--ink-700:#3a362f;
+--ink-500:#615c51;
+--ink-400:#847e71;
+--ink-300:#a9a294;
+--ink-200:#cac4b6;
+--ink-100:#e4e0d5;
+
+/* Deep warm forest-charcoal scale for dark mode (never pure black) */
+--char-900:#141815;
+--char-800:#191e1a;
+--char-700:#212722;
+--char-600:#2a312b;
+--char-500:#3a423b;
+--char-400:#4a5349;
+
+--white:#ffffff;
+
+/* ===== Semantic tokens — LIGHT (default) ===== */
+--surface-page:var(--fog-300);
+--surface-raised:var(--white);
+--surface-sunken:var(--fog-400);
+--surface-brand:var(--forest-600);
+--surface-brand-strong:var(--forest-700);
+--surface-accent:var(--ochre-500);
+--surface-overlay:rgba(36,33,25,.55);
+
+--text-primary:var(--ink-700);
+--text-secondary:var(--ink-500);
+--text-muted:var(--ink-400);
+--text-on-brand:var(--fog-100);
+--text-on-accent:var(--ink-900);
+--text-link:var(--forest-600);
+--text-link-hover:var(--forest-700);
+
+--border-subtle:var(--ink-100);
+--border-default:var(--ink-200);
+--border-strong:var(--ink-400);
+--border-focus:var(--forest-500);
+
+/* Interactive - primary (forest) */
+--btn-primary-bg:var(--forest-600);
+--btn-primary-bg-hover:var(--forest-700);
+--btn-primary-bg-active:var(--forest-900);
+--btn-primary-text:var(--fog-100);
+
+/* Interactive - accent (ochre) */
+--btn-accent-bg:var(--ochre-500);
+--btn-accent-bg-hover:var(--ochre-600);
+--btn-accent-bg-active:var(--ochre-700);
+--btn-accent-text:var(--ink-900);
+
+/* Feedback */
+--feedback-success:#3f6b4c;
+--feedback-success-bg:#e5efe6;
+--feedback-warning:var(--ochre-600);
+--feedback-warning-bg:var(--ochre-100);
+--feedback-error:#a4453a;
+--feedback-error-bg:#f6e6e3;
+--feedback-info:#3d647a;
+--feedback-info-bg:#e5eef2;
+
+/* Elevation — LIGHT (warm ink-tinted, soft) */
+--shadow-xs:0 1px 2px rgba(36,33,25,.06);
+--shadow-s:0 2px 8px rgba(36,33,25,.08);
+--shadow-m:0 8px 24px rgba(36,33,25,.10);
+--shadow-l:0 16px 48px rgba(36,33,25,.14);
+--shadow-inset:inset 0 1px 2px rgba(36,33,25,.08);
+
+/* Glass / blur treatment — LIGHT (warm frosted fog) */
+--glass-bg:rgba(253,252,250,.72);
+--glass-border:1px solid rgba(36,33,25,.08);
+--glass-blur:blur(14px) saturate(120%);
+--glass-shadow:0 8px 32px rgba(36,33,25,.12);
+--glass-text:var(--ink-700);
+
+/* Focus ring — LIGHT */
+--focus-ring:0 0 0 3px rgba(36,70,58,.28);
+}
+
+/* ===== Semantic tokens — DARK ===== */
+[data-theme="dark"]{
+--surface-page:var(--char-800);
+--surface-raised:var(--char-700);
+--surface-sunken:var(--char-900);
+--surface-brand:var(--forest-500);
+--surface-brand-strong:var(--forest-600);
+--surface-accent:var(--ochre-500);
+--surface-overlay:rgba(10,12,10,.62);
+
+--text-primary:#ece7db;
+--text-secondary:#b7b3a6;
+--text-muted:#8a877c;
+--text-on-brand:var(--fog-100);
+--text-on-accent:var(--ink-900);
+--text-link:var(--ochre-400);
+--text-link-hover:var(--ochre-300);
+
+--border-subtle:rgba(255,255,255,.07);
+--border-default:var(--char-500);
+--border-strong:#5a6359;
+--border-focus:var(--forest-300);
+
+/* Primary lifts one step so it separates from the dark page */
+--btn-primary-bg:var(--forest-500);
+--btn-primary-bg-hover:var(--forest-400);
+--btn-primary-bg-active:var(--forest-600);
+--btn-primary-text:var(--fog-100);
+
+--btn-accent-bg:var(--ochre-500);
+--btn-accent-bg-hover:var(--ochre-400);
+--btn-accent-bg-active:var(--ochre-600);
+--btn-accent-text:var(--ink-900);
+
+--feedback-success:#8fc0a0;
+--feedback-success-bg:rgba(63,107,76,.20);
+--feedback-warning:var(--ochre-300);
+--feedback-warning-bg:rgba(201,150,62,.16);
+--feedback-error:#e0a49c;
+--feedback-error-bg:rgba(164,69,58,.22);
+--feedback-info:#9dc3d6;
+--feedback-info-bg:rgba(61,100,122,.22);
+
+/* Elevation — DARK (deeper, cast into near-black) */
+--shadow-xs:0 1px 2px rgba(0,0,0,.40);
+--shadow-s:0 2px 10px rgba(0,0,0,.45);
+--shadow-m:0 10px 28px rgba(0,0,0,.50);
+--shadow-l:0 20px 56px rgba(0,0,0,.60);
+--shadow-inset:inset 0 1px 2px rgba(0,0,0,.35);
+
+/* Glass / blur — DARK (luminous warm frost, not murky) */
+--glass-bg:rgba(238,234,224,.09);
+--glass-border:1px solid rgba(255,255,255,.16);
+--glass-blur:blur(20px) saturate(130%);
+--glass-shadow:0 8px 32px rgba(0,0,0,.55);
+--glass-text:#ece7db;
+
+--focus-ring:0 0 0 3px rgba(125,156,143,.42);
+}
