@@ -4,6 +4,7 @@ import { BrowsePage } from './pages/BrowsePage'
 import { ListingDetailPage } from './pages/ListingDetailPage'
 import { BookingPage } from './pages/BookingPage'
 import { SavedPage } from './pages/SavedPage'
+import { TripsPage } from './pages/TripsPage'
 import { InboxPage } from './pages/InboxPage'
 import { ProfilePage } from './pages/ProfilePage'
 import { LoginPage } from './pages/LoginPage'
@@ -21,6 +22,7 @@ export default function App() {
       <Route path="/listings/:id" element={<ListingDetailPage />} />
       <Route path="/book/:listingId" element={<RequireAuth><BookingPage /></RequireAuth>} />
       <Route path="/saved" element={<RequireAuth><SavedPage /></RequireAuth>} />
+      <Route path="/trips" element={<RequireAuth><TripsPage /></RequireAuth>} />
       <Route path="/inbox" element={<RequireAuth><InboxPage /></RequireAuth>} />
       <Route path="/profile" element={<RequireAuth><ProfilePage /></RequireAuth>} />
       <Route path="/login" element={<LoginPage />} />

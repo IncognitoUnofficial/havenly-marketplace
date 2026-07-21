@@ -51,6 +51,7 @@ export function CreateListingPage() {
   const [amenities, setAmenities] = useState([])
   const [published, setPublished] = useState(false)
   const [submitting, setSubmitting] = useState(false)
+  const [error, setError] = useState('')
 
   const [form, setForm] = useState({
     title: '', description: '', property_type: 'entire', address: '', city: '', region: '', country: 'United States',
@@ -71,8 +72,18 @@ export function CreateListingPage() {
   }))
   const addPhoto = (file) => setPhotoFiles((prev) => [...prev, { file, isCover: prev.length === 0 }])
 
+  const priceError = !form.supports_short && !form.supports_long
+    ? 'Pick short stays, long stays, or both.'
+    : form.supports_short && !form.nightly_price
+    ? 'Set a nightly price, or turn off short stays.'
+    : form.supports_long && !form.monthly_price
+    ? 'Set a monthly price, or turn off long stays.'
+    : null
+
   const publish = async () => {
+    if (priceError) { setError(priceError); return }
     setSubmitting(true)
+    setError('')
     try {
       const payload = { ...form, status: 'live' }
       if (!form.supports_short) delete payload.nightly_price
@@ -83,6 +94,8 @@ export function CreateListingPage() {
         await listingsApi.uploadPhoto(created.id, p.file, p.isCover)
       }
       setPublished(true)
+    } catch (e) {
+      setError(e.data?.non_field_errors?.[0] || e.message || 'Something went wrong publishing this listing.')
     } finally {
       setSubmitting(false)
     }
@@ -215,6 +228,9 @@ export function CreateListingPage() {
       </div>
       {!published && (
         <div style={{ position: 'sticky', bottom: 0, background: 'var(--glass-bg)', WebkitBackdropFilter: 'var(--glass-blur)', backdropFilter: 'var(--glass-blur)', borderTop: 'var(--glass-border)', boxShadow: 'var(--glass-shadow)' }}>
+          {error && step === STEPS.length - 1 && (
+            <div style={{ maxWidth: 720, margin: '0 auto', padding: '10px 24px 0', color: 'var(--feedback-error)', fontSize: 'var(--text-body-s)' }}>{error}</div>
+          )}
           <div style={{ maxWidth: 720, margin: '0 auto', padding: mobile ? '12px 20px' : '14px 24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
             <Button variant="ghost" size="md" onClick={() => (step === 0 ? navigate('/host') : setStep(step - 1))}>{step === 0 ? 'Cancel' : 'Back'}</Button>
             <span style={{ fontSize: 'var(--text-caption)', fontWeight: 600, color: 'var(--text-muted)' }}>Step {step + 1} of {STEPS.length}</span>

@@ -27,6 +27,7 @@ export function EditListingPage() {
   const [dirty, setDirty] = useState(false)
   const [saved, setSaved] = useState(false)
   const [saving, setSaving] = useState(false)
+  const [error, setError] = useState('')
 
   useEffect(() => {
     listingsApi.retrieve(id).then((l) => {
@@ -49,11 +50,14 @@ export function EditListingPage() {
 
   const save = async () => {
     setSaving(true)
+    setError('')
     try {
       const updated = await listingsApi.update(id, form)
       setListing(updated)
       setDirty(false)
       setSaved(true)
+    } catch (e) {
+      setError(e.data?.non_field_errors?.[0] || e.message || 'Something went wrong saving these changes.')
     } finally {
       setSaving(false)
     }
@@ -151,6 +155,9 @@ export function EditListingPage() {
         </div>
       </div>
       <div style={{ position: 'sticky', bottom: 0, background: 'var(--glass-bg)', WebkitBackdropFilter: 'var(--glass-blur)', backdropFilter: 'var(--glass-blur)', borderTop: 'var(--glass-border)', boxShadow: 'var(--glass-shadow)' }}>
+        {error && (
+          <div style={{ maxWidth: 860, margin: '0 auto', padding: '10px 24px 0', color: 'var(--feedback-error)', fontSize: 'var(--text-body-s)' }}>{error}</div>
+        )}
         <div style={{ maxWidth: 860, margin: '0 auto', padding: mobile ? '12px 20px' : '14px 24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
           <span style={{ fontSize: 'var(--text-body-s)', fontWeight: 600, color: saved ? 'var(--feedback-success)' : dirty ? 'var(--text-primary)' : 'var(--text-muted)', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
             {saved && <Icon name="check" size={15} color="currentColor" />}{saved ? 'Saved. Guests see changes right away.' : dirty ? 'Unsaved changes' : 'All changes saved'}

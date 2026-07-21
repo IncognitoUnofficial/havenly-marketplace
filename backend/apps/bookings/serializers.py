@@ -20,6 +20,7 @@ class BookingSerializer(serializers.ModelSerializer):
         source="listing", queryset=Listing.objects.all(), write_only=True
     )
     guest = BookingGuestSerializer(read_only=True)
+    has_review = serializers.SerializerMethodField()
 
     class Meta:
         model = Booking
@@ -40,6 +41,7 @@ class BookingSerializer(serializers.ModelSerializer):
             "total",
             "payment_status",
             "message_to_host",
+            "has_review",
             "created_at",
             "responded_at",
             "expires_at",
@@ -60,6 +62,11 @@ class BookingSerializer(serializers.ModelSerializer):
             "responded_at",
             "expires_at",
         ]
+
+    def get_has_review(self, obj):
+        from apps.reviews.models import Review
+
+        return Review.objects.filter(booking_id=obj.id).exists()
 
     def validate(self, attrs):
         stay_type = attrs.get("stay_type")

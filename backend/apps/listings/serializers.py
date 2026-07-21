@@ -76,6 +76,28 @@ class ListingSerializer(serializers.ModelSerializer):
     def get_review_count(self, listing):
         return listing.reviews.count()
 
+    def _effective(self, attrs, field, default=None):
+        if field in attrs:
+            return attrs[field]
+        if self.instance is not None:
+            return getattr(self.instance, field)
+        return default
+
+    def validate(self, attrs):
+        status = self._effective(attrs, "status", Listing.Status.DRAFT)
+        if status != Listing.Status.LIVE:
+            return attrs
+
+        supports_short = self._effective(attrs, "supports_short", True)
+        supports_long = self._effective(attrs, "supports_long", False)
+        if not supports_short and not supports_long:
+            raise serializers.ValidationError("Pick short stays, long stays, or both.")
+        if supports_short and not self._effective(attrs, "nightly_price"):
+            raise serializers.ValidationError("Set a nightly price, or turn off short stays.")
+        if supports_long and not self._effective(attrs, "monthly_price"):
+            raise serializers.ValidationError("Set a monthly price, or turn off long stays.")
+        return attrs
+
     def create(self, validated_data):
         validated_data["host"] = self.context["request"].user
         return super().create(validated_data)

@@ -44,6 +44,7 @@ function BkConfirmed({ booking, mobile }) {
         <BkRow label="Host" value={listing.host.name} />
       </div>
       <div style={{ display: 'flex', gap: 10, justifyContent: 'center', marginTop: 26, flexWrap: 'wrap' }}>
+        <Button variant="primary" size="md" onClick={() => navigate('/trips')}>View my trips</Button>
         <Button variant="ghost" size="md" onClick={() => navigate('/browse')}>Keep browsing</Button>
       </div>
     </div>
