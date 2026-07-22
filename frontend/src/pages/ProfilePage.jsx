@@ -1,26 +1,13 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { GlassNav } from '../components/GlassNav'
-import { Footer } from '../components/Footer'
 import { Avatar } from '../components/Avatar'
 import { Icon } from '../components/Icon'
-import { Button, Badge, Input, Select, Switch } from '../design-system'
+import { Button, Badge, Card, Input, Select, Switch } from '../design-system'
 import { useIsMobile } from '../hooks/useIsMobile'
+import { useApi } from '../hooks/useApi'
 import { useAuth } from '../auth/AuthContext'
 import { useTheme } from '../auth/ThemeContext'
 import { authApi } from '../api/auth'
-
-function Card({ title, children, action }) {
-  return (
-    <section style={{ background: 'var(--surface-raised)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-card)', boxShadow: 'var(--shadow-s)', padding: 22 }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 18 }}>
-        <h3 style={{ margin: 0, fontFamily: 'var(--font-display)', fontWeight: 500, fontSize: 'var(--text-heading-m)', color: 'var(--text-primary)' }}>{title}</h3>
-        {action}
-      </div>
-      {children}
-    </section>
-  )
-}
 
 function ToggleRow({ label, sub, checked, onChange }) {
   return (
@@ -41,17 +28,13 @@ export function ProfilePage() {
   const { theme, toggleTheme } = useTheme()
 
   const [form, setForm] = useState({ first_name: '', last_name: '', phone: '' })
-  const [prefs, setPrefs] = useState(null)
+  const { data: prefs, setData: setPrefs } = useApi(() => authApi.preferences())
   const [saving, setSaving] = useState(false)
   const [saved, setSaved] = useState(false)
 
   useEffect(() => {
     if (user) setForm({ first_name: user.first_name || '', last_name: user.last_name || '', phone: user.phone || '' })
   }, [user])
-
-  useEffect(() => {
-    authApi.preferences().then(setPrefs)
-  }, [])
 
   const savePersonalInfo = async () => {
     setSaving(true)
@@ -78,9 +61,7 @@ export function ProfilePage() {
   if (!user || !prefs) return null
 
   return (
-    <div style={{ minHeight: '100%', background: 'var(--surface-page)', display: 'flex', flexDirection: 'column' }}>
-      <GlassNav mobile={mobile} />
-      <div style={{ flex: 1, width: '100%', maxWidth: 980, margin: '0 auto', padding: mobile ? '28px 20px 56px' : '48px 32px 80px' }}>
+    <div style={{ width: '100%', maxWidth: 980, margin: '0 auto', padding: mobile ? '28px 20px 56px' : '48px 32px 80px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 18, marginBottom: 34, flexWrap: 'wrap' }}>
           <Avatar name={user.first_name || user.email} size={mobile ? 60 : 74} />
           <div style={{ flex: 1, minWidth: 200 }}>
@@ -125,8 +106,6 @@ export function ProfilePage() {
             </Card>
           </div>
         </div>
-      </div>
-      <Footer mobile={mobile} />
     </div>
   )
 }

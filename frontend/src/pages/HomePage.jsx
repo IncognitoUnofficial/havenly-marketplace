@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { GlassNav } from '../components/GlassNav'
-import { Footer } from '../components/Footer'
 import { ParallaxHero } from '../components/ParallaxHero'
 import { SectionTitle } from '../components/SectionTitle'
 import { StayCard } from '../components/StayCard'
@@ -68,8 +67,9 @@ export function HomePage() {
   const heroH = mobile ? 560 : 620
 
   return (
-    <div style={{ minHeight: '100%', background: 'var(--surface-page)' }}>
+    <>
       <ParallaxHero
+        image="/hero-banner.png"
         tone={4}
         height={heroH}
         eyebrow="Hero photo"
@@ -135,8 +135,6 @@ export function HomePage() {
           <div style={{ flexShrink: 0 }}><Button variant="accent" size="lg" onClick={() => navigate('/host/apply')}>Start hosting</Button></div>
         </div>
       </div>
-
-      <Footer mobile={mobile} />
-    </div>
+    </>
   )
 }

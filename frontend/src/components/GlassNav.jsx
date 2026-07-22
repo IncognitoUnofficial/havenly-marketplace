@@ -86,7 +86,7 @@ export function GlassNav({ mobile, active, transparent = false }) {
               </Link>
             ))}
             <span onClick={() => { goHost(); setMenuOpen(false) }} style={{ padding: '12px 10px', fontSize: 'var(--text-body-m)', fontWeight: 600, color: 'var(--text-primary)', cursor: 'pointer', borderRadius: 'var(--radius-m)' }}>
-              Become a host
+              {user?.is_host_verified ? 'Switch to hosting' : 'Become a host'}
             </span>
             <div style={{ height: 1, background: 'var(--border-subtle)', margin: '4px 0' }} />
             {user ? (
@@ -136,7 +136,7 @@ export function GlassNav({ mobile, active, transparent = false }) {
       </div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
         <button onClick={goHost} style={{ border: 'none', background: 'transparent', color: 'inherit', fontFamily: 'var(--font-body)', fontWeight: 600, fontSize: 'var(--text-body-s)', cursor: 'pointer' }}>
-          Become a host
+          {user?.is_host_verified ? 'Switch to hosting' : 'Become a host'}
         </button>
         <div ref={accountRef} style={{ position: 'relative' }}>
           <div

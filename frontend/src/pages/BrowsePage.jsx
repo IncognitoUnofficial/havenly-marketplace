@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
-import { GlassNav } from '../components/GlassNav'
 import { Icon } from '../components/Icon'
 import { Photo } from '../components/Photo'
 import { StayCard, StayCardWide } from '../components/StayCard'
@@ -171,8 +170,7 @@ export function BrowsePage() {
   const openListing = (l) => navigate(`/listings/${l.id}`)
 
   return (
-    <div style={{ minHeight: '100%', background: 'var(--surface-page)' }}>
-      <GlassNav mobile={mobile} active="Explore" />
+    <>
       <FilterBar mobile={mobile} stayMode={stayMode} setStayMode={setStayMode} view={view} setView={setView} onOpenFilters={() => setDrawer(true)} count={listings.length} loading={loading} />
 
       {view === 'map' && !loading && !empty ? (
@@ -224,6 +222,6 @@ export function BrowsePage() {
           onApply={() => setDrawer(false)}
         />
       )}
-    </div>
+    </>
   )
 }

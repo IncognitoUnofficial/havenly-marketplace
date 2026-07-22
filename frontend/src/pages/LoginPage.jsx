@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { HavenlyLogo } from '../components/HavenlyLogo'
-import { Button, Input, Checkbox } from '../design-system'
+import { Button, Card, Input, Checkbox } from '../design-system'
 import { useIsMobile } from '../hooks/useIsMobile'
 import { useAuth } from '../auth/AuthContext'
 import { useTheme } from '../auth/ThemeContext'
@@ -49,7 +49,7 @@ export function LoginPage() {
           <h1 style={{ margin: '18px 0 6px', fontFamily: 'var(--font-display)', fontWeight: 500, fontSize: 'var(--text-heading-xl)', color: 'var(--text-primary)' }}>{login_ ? 'Welcome back' : 'Create your account'}</h1>
           <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: 'var(--text-body-m)' }}>{login_ ? 'Good to see you again.' : "A few details and you're in."}</p>
         </div>
-        <div style={{ background: 'var(--surface-raised)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-card)', boxShadow: 'var(--shadow-s)', padding: mobile ? 22 : 28 }}>
+        <Card padding={mobile ? 22 : 28}>
           <div style={{ display: 'flex', gap: 3, padding: 3, borderRadius: 'var(--radius-pill)', background: 'var(--surface-sunken)', marginBottom: 22 }}>
             {[['login', 'Log in'], ['signup', 'Sign up']].map(([k, lbl]) => (
               <button key={k} onClick={() => setMode(k)} style={{ flex: 1, border: 'none', cursor: 'pointer', padding: '9px 12px', borderRadius: 'var(--radius-pill)', fontFamily: 'var(--font-body)', fontWeight: 600, fontSize: 'var(--text-body-s)', background: mode === k ? 'var(--surface-raised)' : 'transparent', color: mode === k ? 'var(--text-primary)' : 'var(--text-secondary)', boxShadow: mode === k ? 'var(--shadow-xs)' : 'none' }}>{lbl}</button>
@@ -65,7 +65,7 @@ export function LoginPage() {
             {errors.detail && <p style={{ margin: 0, color: 'var(--feedback-error)', fontSize: 'var(--text-body-s)' }}>{errors.detail}</p>}
             <Button variant="primary" size="lg" disabled={submitting} onClick={handleSubmit}>{submitting ? 'Please wait…' : login_ ? 'Log in' : 'Create account'}</Button>
           </div>
-        </div>
+        </Card>
         <p style={{ textAlign: 'center', margin: '20px 0 0', fontSize: 'var(--text-body-s)', color: 'var(--text-secondary)' }}>
           {login_ ? 'New to Havenly? ' : 'Already have an account? '}
           <span onClick={() => setMode(login_ ? 'signup' : 'login')} style={{ color: 'var(--text-link)', fontWeight: 600, cursor: 'pointer', textDecoration: 'underline' }}>{login_ ? 'Create an account' : 'Log in'}</span>

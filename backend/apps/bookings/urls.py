@@ -8,5 +8,5 @@ router.register("bookings", BookingViewSet, basename="booking")
 router.register("host/bookings", HostBookingViewSet, basename="host-booking")
 
 urlpatterns = router.urls + [
-    path("host/stats", HostStatsView.as_view(), name="host-stats"),
+    path("host/stats/", HostStatsView.as_view(), name="host-stats"),
 ]

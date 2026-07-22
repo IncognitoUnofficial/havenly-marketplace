@@ -23,6 +23,15 @@ export function AuthProvider({ children }) {
     })
   }, [refresh])
 
+  // Re-sync the user when the tab regains focus, so things changed elsewhere
+  // (e.g. host approval granted in the admin) show up without a full reload.
+  useEffect(() => {
+    if (!user) return
+    const onFocus = () => refresh()
+    window.addEventListener('focus', onFocus)
+    return () => window.removeEventListener('focus', onFocus)
+  }, [user, refresh])
+
   const login = useCallback(async (data) => {
     const me = await authApi.login(data)
     setUser(me)

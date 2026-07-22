@@ -6,7 +6,7 @@ export const bookingsApi = {
   create: (data) => api.post('/bookings/', data),
   pay: (id, paymentStatus = 'paid') => api.post(`/bookings/${id}/pay/`, { payment_status: paymentStatus }),
   hostBookings: () => api.get('/host/bookings/'),
-  hostStats: () => api.get('/host/stats'),
+  hostStats: () => api.get('/host/stats/'),
   accept: (id) => api.post(`/host/bookings/${id}/accept/`),
   decline: (id) => api.post(`/host/bookings/${id}/decline/`),
 }

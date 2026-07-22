@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { GlassNav } from '../components/GlassNav'
 import { Icon } from '../components/Icon'
 import { Avatar } from '../components/Avatar'
 import { useIsMobile } from '../hooks/useIsMobile'
@@ -110,13 +109,10 @@ export function InboxPage() {
   )
 
   return (
-    <div style={{ height: mobile ? '100%' : '100vh', display: 'flex', flexDirection: 'column', background: 'var(--surface-page)' }}>
-      <GlassNav mobile={mobile} />
-      <div style={{ flex: 1, minHeight: 0, width: '100%', maxWidth: 1200, margin: '0 auto', paddingBottom: mobile ? 0 : 24, display: 'grid', gridTemplateColumns: mobile ? '1fr' : '340px 1fr', background: 'var(--surface-raised)', borderLeft: mobile ? 'none' : '1px solid var(--border-subtle)', borderRight: mobile ? 'none' : '1px solid var(--border-subtle)' }}>
-        {mobile
-          ? (view === 'list' ? list : thread && <Conversation mobile thread={thread} meId={user?.id} onBackToList={() => setView('list')} onOpenListing={(id) => navigate(`/listings/${id}`)} />)
-          : <>{list}{thread && <Conversation thread={thread} meId={user?.id} onOpenListing={(id) => navigate(`/listings/${id}`)} />}</>}
-      </div>
+    <div style={{ flex: 1, minHeight: 0, width: '100%', maxWidth: 1200, margin: '0 auto', paddingBottom: mobile ? 0 : 24, display: 'grid', gridTemplateColumns: mobile ? '1fr' : '340px 1fr', background: 'var(--surface-raised)', borderLeft: mobile ? 'none' : '1px solid var(--border-subtle)', borderRight: mobile ? 'none' : '1px solid var(--border-subtle)' }}>
+      {mobile
+        ? (view === 'list' ? list : thread && <Conversation mobile thread={thread} meId={user?.id} onBackToList={() => setView('list')} onOpenListing={(id) => navigate(`/listings/${id}`)} />)
+        : <>{list}{thread && <Conversation thread={thread} meId={user?.id} onOpenListing={(id) => navigate(`/listings/${id}`)} />}</>}
     </div>
   )
 }

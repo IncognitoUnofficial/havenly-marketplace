@@ -1,13 +1,12 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { GlassNav } from '../components/GlassNav'
-import { Footer } from '../components/Footer'
 import { Photo } from '../components/Photo'
 import { Icon } from '../components/Icon'
 import { SectionTitle } from '../components/SectionTitle'
 import { TextArea } from '../components/TextArea'
-import { Button, Badge } from '../design-system'
+import { Button, Badge, Card } from '../design-system'
 import { useIsMobile } from '../hooks/useIsMobile'
+import { useApi } from '../hooks/useApi'
 import { bookingsApi } from '../api/bookings'
 import { reviewsApi } from '../api/reviews'
 import { money, formatDateRange } from '../utils/format'
@@ -81,7 +80,7 @@ function TripCard({ booking, onOpenListing, onReviewed }) {
   const [justReviewed, setJustReviewed] = useState(false)
 
   return (
-    <div style={{ background: 'var(--surface-raised)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-card)', boxShadow: 'var(--shadow-s)', padding: 18 }}>
+    <Card padding={18}>
       <div style={{ display: 'flex', gap: 14 }}>
         <div onClick={() => onOpenListing(listing.id)} style={{ width: 96, height: 76, borderRadius: 'var(--radius-m)', overflow: 'hidden', flexShrink: 0, cursor: 'pointer' }}>
           <Photo compact tone={listing.id % 6} label={listing.title} />
@@ -111,17 +110,14 @@ function TripCard({ booking, onOpenListing, onReviewed }) {
           </div>
         )
       )}
-    </div>
+    </Card>
   )
 }
 
 export function TripsPage() {
   const mobile = useIsMobile()
   const navigate = useNavigate()
-  const [bookings, setBookings] = useState(null)
-
-  const load = () => bookingsApi.list().then((data) => setBookings(data.results ?? data))
-  useEffect(() => { load() }, [])
+  const { data: bookings, reload: load } = useApi(() => bookingsApi.list().then((data) => data.results ?? data))
 
   if (!bookings) return null
 
@@ -145,9 +141,7 @@ export function TripsPage() {
   const empty = bookings.length === 0
 
   return (
-    <div style={{ minHeight: '100%', background: 'var(--surface-page)', display: 'flex', flexDirection: 'column' }}>
-      <GlassNav mobile={mobile} />
-      <div style={{ flex: 1, width: '100%', maxWidth: 860, margin: '0 auto', padding: mobile ? '28px 20px 56px' : '48px 40px 80px' }}>
+    <div style={{ width: '100%', maxWidth: 860, margin: '0 auto', padding: mobile ? '28px 20px 56px' : '48px 40px 80px' }}>
         <SectionTitle mobile={mobile}>Your trips</SectionTitle>
         {empty ? (
           <div style={{ textAlign: 'center', padding: mobile ? '64px 12px' : '96px 0' }}>
@@ -166,8 +160,6 @@ export function TripsPage() {
             <Section title="Other" items={other} />
           </>
         )}
-      </div>
-      <Footer mobile={mobile} />
     </div>
   )
 }

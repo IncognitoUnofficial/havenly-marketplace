@@ -1,21 +1,11 @@
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { HostHeader } from '../components/HostHeader'
 import { Icon } from '../components/Icon'
 import { Photo } from '../components/Photo'
 import { TextArea } from '../components/TextArea'
-import { Button, Badge, Input, Select, Checkbox, Switch } from '../design-system'
+import { Button, Badge, Card, Input, Select, Checkbox, Switch } from '../design-system'
 import { useIsMobile } from '../hooks/useIsMobile'
 import { listingsApi } from '../api/listings'
-
-function Card({ title, children }) {
-  return (
-    <section style={{ background: 'var(--surface-raised)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-card)', boxShadow: 'var(--shadow-s)', padding: 22 }}>
-      <h3 style={{ margin: '0 0 16px', fontFamily: 'var(--font-display)', fontWeight: 500, fontSize: 'var(--text-heading-m)', color: 'var(--text-primary)' }}>{title}</h3>
-      {children}
-    </section>
-  )
-}
 
 export function EditListingPage() {
   const { id } = useParams()
@@ -81,8 +71,7 @@ export function EditListingPage() {
   }
 
   return (
-    <div style={{ minHeight: '100%', background: 'var(--surface-page)' }}>
-      <HostHeader mobile={mobile} active="Listings" />
+    <>
       <div style={{ maxWidth: 860, margin: '0 auto', padding: mobile ? '24px 20px 120px' : '38px 24px 130px' }}>
         <div onClick={() => navigate('/host')} style={{ cursor: 'pointer', color: 'var(--text-secondary)', fontSize: 'var(--text-body-s)', fontWeight: 600, marginBottom: 16, display: 'inline-flex', alignItems: 'center', gap: 6 }}>
           <Icon name="arrowLeft" size={16} color="var(--text-secondary)" /> All listings
@@ -168,6 +157,6 @@ export function EditListingPage() {
           </div>
         </div>
       </div>
-    </div>
+    </>
   )
 }

@@ -1,6 +1,5 @@
 import { Fragment, useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { HostHeader } from '../components/HostHeader'
 import { Icon } from '../components/Icon'
 import { StayCard } from '../components/StayCard'
 import { TextArea } from '../components/TextArea'
@@ -220,8 +219,7 @@ export function CreateListingPage() {
   }
 
   return (
-    <div style={{ minHeight: '100%', background: 'var(--surface-page)' }}>
-      <HostHeader mobile={mobile} active="Listings" />
+    <>
       <div style={{ maxWidth: 720, margin: '0 auto', padding: mobile ? '26px 20px 120px' : '44px 24px 130px' }}>
         {!published && <StepRail step={step} mobile={mobile} />}
         {body()}
@@ -240,6 +238,6 @@ export function CreateListingPage() {
           </div>
         </div>
       )}
-    </div>
+    </>
   )
 }

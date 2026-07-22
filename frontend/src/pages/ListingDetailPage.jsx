@@ -1,12 +1,10 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { GlassNav } from '../components/GlassNav'
-import { Footer } from '../components/Footer'
-import { Photo } from '../components/Photo'
+import { PhotoGallery } from '../components/PhotoGallery'
 import { Icon } from '../components/Icon'
 import { Stars } from '../components/Stars'
 import { BookingCalendar } from '../components/BookingCalendar'
-import { Button, Badge, Select } from '../design-system'
+import { Button, Badge, Card, Select } from '../design-system'
 import { useIsMobile } from '../hooks/useIsMobile'
 import { useAuth } from '../auth/AuthContext'
 import { useFavorites } from '../auth/FavoritesContext'
@@ -147,13 +145,10 @@ export function ListingDetailPage() {
     navigate('/inbox', { state: { conversationId: conversation.id } })
   }
 
-  const cover = listing.photos?.find((p) => p.is_cover) || listing.photos?.[0]
   const location = [listing.city, listing.region].filter(Boolean).join(', ')
 
   return (
-    <div style={{ minHeight: '100%', background: 'var(--surface-page)' }}>
-      <GlassNav mobile={mobile} active="Explore" />
-      <div style={{ maxWidth: 1080, margin: '0 auto', padding: mobile ? '14px 16px 40px' : '22px 32px 56px' }}>
+    <div style={{ maxWidth: 1080, margin: '0 auto', padding: mobile ? '14px 16px 40px' : '22px 32px 56px' }}>
         <div onClick={() => navigate('/browse')} style={{ cursor: 'pointer', color: 'var(--text-secondary)', fontSize: 'var(--text-body-s)', fontWeight: 600, marginBottom: 14, display: 'inline-flex', alignItems: 'center', gap: 6 }}>
           <Icon name="arrowLeft" size={16} color="var(--text-secondary)" />Back to search
         </div>
@@ -173,9 +168,7 @@ export function ListingDetailPage() {
           )}
         </div>
 
-        <div style={{ borderRadius: 'var(--radius-card)', overflow: 'hidden', marginBottom: 28, height: mobile ? 260 : 368 }}>
-          <Photo tone={listing.id % 6} eyebrow="Main photo" label={listing.title} image={cover?.image} style={{ height: '100%' }} />
-        </div>
+        <PhotoGallery photos={listing.photos} tone={listing.id % 6} title={listing.title} mobile={mobile} />
 
         <div style={{ display: 'grid', gridTemplateColumns: mobile ? '1fr' : '1.6fr 1fr', gap: mobile ? 28 : 48, alignItems: 'start' }}>
           <div>
@@ -245,9 +238,9 @@ export function ListingDetailPage() {
 
           <div>
             {isSelfHost ? (
-              <div style={{ background: 'var(--surface-raised)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-card)', padding: 20, textAlign: 'center', color: 'var(--text-secondary)' }}>
+              <Card padding={20} style={{ boxShadow: 'none', textAlign: 'center', color: 'var(--text-secondary)' }}>
                 This is your listing.
-              </div>
+              </Card>
             ) : (
               <BookingPanel
                 mobile={mobile}
@@ -265,8 +258,6 @@ export function ListingDetailPage() {
             )}
           </div>
         </div>
-      </div>
-      <Footer mobile={mobile} />
     </div>
   )
 }

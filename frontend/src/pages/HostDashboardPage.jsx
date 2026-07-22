@@ -1,11 +1,10 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { HostHeader } from '../components/HostHeader'
 import { Icon } from '../components/Icon'
 import { Photo } from '../components/Photo'
 import { Avatar } from '../components/Avatar'
 import { Stars } from '../components/Stars'
-import { Button, Badge, Switch } from '../design-system'
+import { Button, Badge, Card, Switch } from '../design-system'
 import { useIsMobile } from '../hooks/useIsMobile'
 import { listingsApi } from '../api/listings'
 import { bookingsApi } from '../api/bookings'
@@ -13,10 +12,10 @@ import { money, formatDateRange } from '../utils/format'
 
 function StatCard({ icon, label, value, mobile }) {
   return (
-    <div style={{ background: 'var(--surface-raised)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-card)', boxShadow: 'var(--shadow-s)', padding: mobile ? 16 : 20, display: 'flex', flexDirection: 'column', gap: 10 }}>
+    <Card padding={mobile ? 16 : 20} style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--text-secondary)', fontSize: 'var(--text-body-s)', fontWeight: 600 }}><Icon name={icon} size={16} color="var(--forest-600)" />{label}</div>
       <span style={{ fontFamily: 'var(--font-display)', fontWeight: 500, fontSize: mobile ? 'var(--text-heading-xl)' : 'var(--text-display-s)', color: 'var(--text-primary)', lineHeight: 1 }}>{value}</span>
-    </div>
+    </Card>
   )
 }
 
@@ -24,7 +23,7 @@ function RequestCard({ r, onAccept, onDecline }) {
   const [busy, setBusy] = useState(false)
   const act = async (fn) => { setBusy(true); await fn(r.id); setBusy(false) }
   return (
-    <div style={{ background: 'var(--surface-raised)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-card)', boxShadow: 'var(--shadow-s)', padding: 18 }}>
+    <Card padding={18}>
       <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
         <Avatar name={r.guest_name} tone="fog" />
         <div style={{ flex: 1, minWidth: 0 }}>
@@ -43,7 +42,7 @@ function RequestCard({ r, onAccept, onDecline }) {
         <Button variant="ghost" size="sm" disabled={busy} onClick={() => act(onDecline)}>Decline</Button>
         <span style={{ marginLeft: 'auto', fontSize: 'var(--text-caption)', color: 'var(--text-muted)' }}>Respond within 24 hours</span>
       </div>
-    </div>
+    </Card>
   )
 }
 
@@ -93,9 +92,7 @@ export function HostDashboardPage() {
   if (!stats) return null
 
   return (
-    <div style={{ minHeight: '100%', background: 'var(--surface-page)' }}>
-      <HostHeader mobile={mobile} active="Today" />
-      <div style={{ maxWidth: 1200, margin: '0 auto', padding: mobile ? '26px 20px 64px' : '40px 32px 88px' }}>
+    <div style={{ maxWidth: 1200, margin: '0 auto', padding: mobile ? '26px 20px 64px' : '40px 32px 88px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 16, flexWrap: 'wrap', marginBottom: 28 }}>
           <div>
             <h1 style={{ margin: 0, fontFamily: 'var(--font-display)', fontWeight: 500, fontSize: mobile ? 'var(--text-display-s)' : 'var(--text-display-m)', color: 'var(--text-primary)' }}>Your hosting</h1>
@@ -140,15 +137,14 @@ export function HostDashboardPage() {
             )}
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
-            <div style={{ background: 'var(--surface-raised)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-card)', boxShadow: 'var(--shadow-s)', padding: 20 }}>
+            <Card padding={20}>
               <h3 style={{ margin: '0 0 6px', fontFamily: 'var(--font-display)', fontWeight: 500, fontSize: 'var(--text-heading-m)', color: 'var(--text-primary)' }}>Your listings</h3>
               {listings.length === 0 && <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-body-s)' }}>You haven't listed a place yet.</p>}
               {listings.map((l) => <HostListingRow key={l.id} l={l} onEdit={(listing) => navigate(`/host/listings/${listing.id}/edit`)} onToggleLive={toggleLive} />)}
               <div style={{ marginTop: 14 }}><Button variant="ghost" size="sm" iconLeft={<Icon name="plus" size={15} color="currentColor" />} onClick={() => navigate('/host/listings/new')}>Add another place</Button></div>
-            </div>
+            </Card>
           </div>
         </div>
-      </div>
     </div>
   )
 }

@@ -1,12 +1,10 @@
 import { useEffect, useState } from 'react'
 import { useLocation, useNavigate, useParams } from 'react-router-dom'
-import { GlassNav } from '../components/GlassNav'
-import { Footer } from '../components/Footer'
 import { Photo } from '../components/Photo'
 import { Stars } from '../components/Stars'
 import { Icon } from '../components/Icon'
 import { TextArea } from '../components/TextArea'
-import { Button, Badge, Input } from '../design-system'
+import { Button, Badge, Card, Input } from '../design-system'
 import { useIsMobile } from '../hooks/useIsMobile'
 import { listingsApi } from '../api/listings'
 import { bookingsApi } from '../api/bookings'
@@ -38,11 +36,11 @@ function BkConfirmed({ booking, mobile }) {
           ? `We sent your request to ${listing.host.name}. Most hosts reply within a day — we'll email you the moment they do.`
           : `Your stay at ${listing.title.toLowerCase()} is booked. A confirmation with check-in details is on its way.`}
       </p>
-      <div style={{ margin: '28px auto 0', maxWidth: 420, textAlign: 'left', background: 'var(--surface-raised)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-card)', boxShadow: 'var(--shadow-s)', padding: 20, display: 'flex', flexDirection: 'column', gap: 14 }}>
+      <Card padding={20} style={{ margin: '28px auto 0', maxWidth: 420, textAlign: 'left', display: 'flex', flexDirection: 'column', gap: 14 }}>
         <BkRow label={long ? 'Move in' : 'Dates'} value={long ? `${booking.start_date} · ${booking.duration_months} months` : formatDateRange(booking.start_date, booking.end_date)} />
         <BkRow label="Where" value={`${listing.title} · ${listing.city}`} />
         <BkRow label="Host" value={listing.host.name} />
-      </div>
+      </Card>
       <div style={{ display: 'flex', gap: 10, justifyContent: 'center', marginTop: 26, flexWrap: 'wrap' }}>
         <Button variant="primary" size="md" onClick={() => navigate('/trips')}>View my trips</Button>
         <Button variant="ghost" size="md" onClick={() => navigate('/browse')}>Keep browsing</Button>
@@ -125,19 +123,11 @@ export function BookingPage() {
   }
 
   if (booking) {
-    return (
-      <div style={{ minHeight: '100%', background: 'var(--surface-page)' }}>
-        <GlassNav mobile={mobile} />
-        <BkConfirmed booking={booking} mobile={mobile} />
-        <Footer mobile={mobile} />
-      </div>
-    )
+    return <BkConfirmed booking={booking} mobile={mobile} />
   }
 
   return (
-    <div style={{ minHeight: '100%', background: 'var(--surface-page)' }}>
-      <GlassNav mobile={mobile} />
-      <div style={{ maxWidth: 1020, margin: '0 auto', padding: mobile ? '14px 16px 56px' : '26px 32px 72px' }}>
+    <div style={{ maxWidth: 1020, margin: '0 auto', padding: mobile ? '14px 16px 56px' : '26px 32px 72px' }}>
         <div onClick={() => navigate(`/listings/${listing.id}`)} style={{ cursor: 'pointer', color: 'var(--text-secondary)', fontSize: 'var(--text-body-s)', fontWeight: 600, marginBottom: 14, display: 'inline-flex', alignItems: 'center', gap: 6 }}>
           <Icon name="arrowLeft" size={16} color="var(--text-secondary)" /> Back to listing
         </div>
@@ -176,7 +166,7 @@ export function BookingPage() {
               <p style={{ margin: '12px 0 0', fontSize: 'var(--text-caption)', color: 'var(--text-muted)' }}>By continuing, you agree to Havenly's terms and the host's house rules.</p>
             </div>
           </div>
-          <div style={{ background: 'var(--surface-raised)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-card)', boxShadow: 'var(--shadow-s)', padding: 20, position: mobile ? 'static' : 'sticky', top: 82 }}>
+          <Card padding={20} style={{ position: mobile ? 'static' : 'sticky', top: 82 }}>
             <div style={{ display: 'flex', gap: 14, alignItems: 'center' }}>
               <div style={{ width: 96, height: 76, borderRadius: 'var(--radius-m)', overflow: 'hidden', flexShrink: 0 }}><Photo compact tone={listing.id % 6} label={listing.title} /></div>
               <div style={{ minWidth: 0 }}>
@@ -193,10 +183,8 @@ export function BookingPage() {
               <div style={{ height: 1, background: 'var(--border-subtle)' }} />
               <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 700, fontSize: 'var(--text-body-m)', color: 'var(--text-primary)' }}><span>{long ? 'Due at move-in' : 'Total (USD)'}</span><span>{money(total)}</span></div>
             </div>
-          </div>
+          </Card>
         </div>
-      </div>
-      <Footer mobile={mobile} />
     </div>
   )
 }

@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { GlassNav } from '../components/GlassNav'
 import { Icon } from '../components/Icon'
 import { TextArea } from '../components/TextArea'
 import { Button, Badge } from '../design-system'
@@ -39,9 +38,7 @@ export function HostApplyPage() {
   }
 
   return (
-    <div style={{ minHeight: '100%', background: 'var(--surface-page)' }}>
-      <GlassNav mobile={mobile} />
-      <div style={{ maxWidth: 560, margin: '0 auto', padding: mobile ? '40px 20px 80px' : '72px 32px 96px' }}>
+    <div style={{ maxWidth: 560, margin: '0 auto', padding: mobile ? '40px 20px 80px' : '72px 32px 96px' }}>
         {pending ? (
           <div style={{ textAlign: 'center' }}>
             <div style={{ width: 72, height: 72, borderRadius: '50%', background: 'var(--ochre-100)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', marginBottom: 22 }}>
@@ -66,7 +63,6 @@ export function HostApplyPage() {
             </div>
           </>
         )}
-      </div>
     </div>
   )
 }

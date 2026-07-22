@@ -6,7 +6,7 @@ import { useTheme } from '../auth/ThemeContext'
 
 const LINKS = [
   { label: 'Today', to: '/host' },
-  { label: 'Inbox', to: '/inbox' },
+  { label: 'Inbox', to: '/host/inbox' },
 ]
 
 export function HostHeader({ mobile, active = 'Today' }) {

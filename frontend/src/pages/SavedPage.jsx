@@ -1,6 +1,4 @@
 import { useNavigate } from 'react-router-dom'
-import { GlassNav } from '../components/GlassNav'
-import { Footer } from '../components/Footer'
 import { SectionTitle } from '../components/SectionTitle'
 import { StayCard } from '../components/StayCard'
 import { Icon } from '../components/Icon'
@@ -14,9 +12,7 @@ export function SavedPage() {
   const { items, toggleSave } = useFavorites()
 
   return (
-    <div style={{ minHeight: '100%', background: 'var(--surface-page)', display: 'flex', flexDirection: 'column' }}>
-      <GlassNav mobile={mobile} />
-      <div style={{ flex: 1, width: '100%', maxWidth: 1200, margin: '0 auto', padding: mobile ? '28px 20px 56px' : '48px 40px 80px' }}>
+    <div style={{ width: '100%', maxWidth: 1200, margin: '0 auto', padding: mobile ? '28px 20px 56px' : '48px 40px 80px' }}>
         <SectionTitle mobile={mobile} sub={items.length ? "Places you've hearted, all in one spot." : undefined}>Saved stays</SectionTitle>
         {items.length ? (
           <div style={{ display: 'grid', gridTemplateColumns: mobile ? '1fr' : 'repeat(auto-fill, minmax(260px, 1fr))', gap: 26, marginTop: 20 }}>
@@ -34,8 +30,6 @@ export function SavedPage() {
             <Button variant="primary" size="md" onClick={() => navigate('/browse')}>Browse stays</Button>
           </div>
         )}
-      </div>
-      <Footer mobile={mobile} />
     </div>
   )
 }
